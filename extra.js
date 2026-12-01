@@ -151,7 +151,7 @@ prev.addEventListener('click',function(){go(idx-1)});
 next.addEventListener('click',function(){go(idx+1)});
 vp.addEventListener('touchstart',function(e){dragging=true;startX=e.touches[0].clientX;dx=0;w=vp.clientWidth||1;track.style.transition='none'},{passive:true});
 vp.addEventListener('touchmove',function(e){if(!dragging)return;dx=e.touches[0].clientX-startX;track.style.transform='translateX('+(idx*100+dx/w*100)+'%)'},{passive:true});
-function endDrag(){if(!dragging)return;dragging=false;var t=w*0.16;if(dx>t){go(idx-1)}else if(dx<-t){go(idx+1)}else{render(true,0)}dx=0}
+function endDrag(){if(!dragging)return;dragging=false;var t=w*0.16;if(dx>t){go(idx+1)}else if(dx<-t){go(idx-1)}else{render(true,0)}dx=0}
 vp.addEventListener('touchend',endDrag);vp.addEventListener('touchcancel',endDrag);
 vp.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;dragging=true;startX=e.clientX;dx=0;w=vp.clientWidth||1;track.style.transition='none';try{vp.setPointerCapture(e.pointerId)}catch(err){}});
 vp.addEventListener('pointermove',function(e){if(!dragging||e.pointerType==='touch')return;dx=e.clientX-startX;track.style.transform='translateX('+(idx*100+dx/w*100)+'%)'});
