@@ -20,7 +20,7 @@ if(duas&&duas.parentNode){
   SURAHS.forEach(function(x,i){
     var c=el('div','mas-audio-card');if(i)c.style.marginTop='14px';
     c.appendChild(el('p','mas-ayah mas-amiri',x[0]));
-    var au=document.createElement('audio');au.className='mas-audio';au.controls=true;au.preload='none';au.src=BASE+x[1]+'.mp3';
+    var au=document.createElement('audio');au.className='mas-audio';au.controls=true;au.preload='none';au.src=(x[1]==='036'?'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3':BASE+x[1]+'.mp3');
     c.appendChild(au);
     c.appendChild(el('p','mas-caption','بصوت الشيخ مشاري راشد العفاسي'));
     s.appendChild(c);
