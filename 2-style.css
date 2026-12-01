@@ -1,0 +1,186 @@
+@font-face{font-family:'Amiri';font-weight:400;font-style:normal;font-display:swap;src:url(Amiri-400.subset.ttf) format('truetype');}
+@font-face{font-family:'Amiri';font-weight:700;font-style:normal;font-display:swap;src:url(Amiri-700.subset.ttf) format('truetype');}
+@font-face{font-family:'Aref Ruqaa';font-weight:400;font-style:normal;font-display:swap;src:url(ArefRuqaa-400.subset.ttf) format('truetype');}
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-style:normal;font-display:swap;src:url(ArefRuqaa-700.subset.ttf) format('truetype');}
+
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#251f21;font-family:'Amiri','Traditional Arabic',serif;}
+.mas-page{max-width:760px;margin:0 auto;background:#fdfbf9;padding:24px;min-height:100vh;overflow:hidden}
+.mas-group{margin:28px 0 0}.mas-group-label{margin:0;font-size:13px;color:#585254}
+.mas-group-title{margin:2px 0 14px;font-size:24px;font-weight:700;font-family:'Aref Ruqaa','Amiri',serif}
+.mas-note{margin-top:26px;padding:14px 16px;border:1px solid #eae9ea;border-radius:14px;background:#f6f1ec;font-size:14px;line-height:1.9;color:#585254}
+.mas-caption{margin:10px 0 0;font-size:13px;color:#585254}
+.mas-hero,.mas-footer-band{margin-inline:-24px}
+.mas-hero{margin-top:-24px}.mas-footer-band{margin-bottom:-24px}
+@media (min-width:768px){.mas-page{padding:36px}.mas-hero,.mas-footer-band{margin-inline:-36px}.mas-hero{margin-top:-36px}.mas-footer-band{margin-bottom:-36px}}
+/* ===== mas- memorial page ===== */
+.mas-amiri { font-family: 'Amiri', 'Traditional Arabic', 'Sakkal Majalla', serif; }
+.mas-ruqaa { font-family: 'Aref Ruqaa', 'Amiri', serif; }
+
+/* Hero */
+.mas-hero {
+  margin: -24px -24px 24px;
+  padding: 36px 24px 32px;
+  text-align: center;
+  color: #fff;
+  background-color: #0c3b34;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.10), rgba(255,255,255,0) 60%),
+    repeating-radial-gradient(circle at 28px 28px, rgba(255,255,255,0.05) 0 1px, transparent 1px 12px),
+    linear-gradient(165deg, #0a312c 0%, #0e4b43 45%, #14695c 100%);
+}
+.mas-photo-ring {
+  width: 148px; height: 148px;
+  margin: 0 auto 16px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 8px 24px rgba(0,0,0,0.35);
+}
+.mas-photo {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+.mas-name {
+  margin: 0 0 6px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.mas-tag {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: #d9efe9;
+  letter-spacing: 0.01em;
+}
+.mas-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 auto 18px; max-width: 240px;
+}
+.mas-ornament::before, .mas-ornament::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(to var(--mas-o-dir, left), rgba(255,255,255,0), rgba(255,255,255,0.55));
+}
+.mas-ornament::after { --mas-o-dir: right; }
+.mas-ornament svg { color: #cfe8e2; flex: none; }
+.mas-hero-dua {
+  margin: 0 auto;
+  max-width: 460px;
+  font-size: 20px;
+  line-height: 2;
+  color: #f2faf8;
+}
+
+/* Total banner */
+.mas-total {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 0 0 4px;
+  padding: 14px 18px;
+  border: 1px solid #eae9ea;
+  border-radius: 16px;
+  background: linear-gradient(165deg, #f3faf8, #e7f3ef);
+}
+.mas-total-label { font-size: 15px; font-weight: 600; color: #251f21; }
+.mas-total-sub { display: block; font-size: 12px; font-weight: 400; color: #585254; margin-top: 2px; }
+.mas-total-num {
+  font-size: 26px; font-weight: 700; color: #0e4b43;
+  min-width: 56px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Audio card */
+.mas-audio-card {
+  border: 1px solid #eae9ea;
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-align: center;
+  background: linear-gradient(180deg, #fbf8f5, #f6f1ec);
+}
+.mas-ayah {
+  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 2.2;
+  color: #251f21;
+}
+.mas-audio { width: 100%; height: 44px; border-radius: 22px; }
+
+/* Dua + tasbeeh cards */
+.mas-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .mas-cards { grid-template-columns: 1fr 1fr; } }
+.mas-dua-card {
+  position: relative;
+  border: 1px solid #eae9ea;
+  border-radius: 20px;
+  padding: 20px 18px 18px;
+  text-align: center;
+  background: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.mas-dua-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  color: #0e4b43;
+  background: linear-gradient(165deg, #e9f4f1, #d8ebe6);
+}
+.mas-dua-text { margin: 0; font-size: 20px; line-height: 2; color: #251f21; min-height: 40px; }
+.mas-dhikr-title { margin: 0; font-size: 22px; font-weight: 700; color: #251f21; }
+.mas-circle {
+  width: 108px; height: 108px;
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  font-size: 30px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: radial-gradient(circle at 32% 28%, #2a9d8a, #0e4b43 78%);
+  box-shadow: 0 6px 18px rgba(14,75,67,0.35), inset 0 -3px 8px rgba(0,0,0,0.22);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mas-circle:active { transform: scale(0.93); box-shadow: 0 2px 8px rgba(14,75,67,0.3); }
+.mas-hint { margin: 0; font-size: 12px; color: #585254; }
+.mas-reset {
+  position: absolute; top: 10px; inset-inline-end: 10px;
+  width: 40px; height: 40px;
+  border: 1px solid #eae9ea; border-radius: 12px;
+  background: #fff; color: #585254;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px;
+}
+.mas-reset[data-confirm="true"] {
+  width: auto; padding: 0 12px;
+  color: #fff; background: #ed313e; border-color: #ed313e;
+  font-weight: 600;
+}
+
+/* Reset all */
+.mas-reset-all { display: flex; justify-content: center; margin-top: 4px; }
+
+/* Footer strip */
+.mas-footer-band {
+  margin: 24px -24px -24px;
+  padding: 26px 24px 30px;
+  text-align: center;
+  color: #eaf6f2;
+  background-color: #0c3b34;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,0.10), rgba(255,255,255,0) 60%),
+    repeating-radial-gradient(circle at 28px 28px, rgba(255,255,255,0.05) 0 1px, transparent 1px 12px),
+    linear-gradient(165deg, #14695c, #0a312c);
+}
+.mas-footer-dua { margin: 0 0 8px; font-size: 19px; line-height: 2; }
+.mas-footer-by { margin: 0; font-size: 13px; color: #bcd9d2; }
+
+@media (min-width: 768px) {
+  .mas-hero { margin: -36px -36px 28px; padding: 44px 36px 40px; }
+  .mas-name { font-size: 42px; }
+  .mas-hero-dua { font-size: 23px; }
+  .mas-footer-band { margin: 28px -36px -36px; padding: 30px 36px 34px; }
+}
+.mas-name.mas-ruqaa { font-family: 'Aref Ruqaa', 'Amiri', serif !important; font-weight: 700; }
+.mas-amiri { font-family: 'Amiri', 'Traditional Arabic', serif !important; }
+.mas-total-num { direction: ltr; }

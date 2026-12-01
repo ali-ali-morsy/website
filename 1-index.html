@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صدقة جارية لروح علي علي مرسي الغباري</title>
+<meta property="og:title" content="صدقة جارية لروح علي علي مرسي الغباري">
+<meta property="og:image" content="https://hossamand569-art.github.io/tribute/father.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="mas-page">
+  <div class="mas-hero">
+    <div class="mas-photo-ring"><img class="mas-photo" src="father.jpg" alt="صورة المرحوم علي علي مرسي الغباري"></div>
+    <h1 class="mas-name mas-ruqaa">علي علي مرسي الغباري</h1>
+    <p class="mas-tag">صدقة جارية لروحه الطاهرة</p>
+    <div class="mas-ornament" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <p class="mas-hero-dua mas-amiri">اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله ووسّع مدخله، وأسكنه فسيح جناتك</p>
+  </div>
+  <div class="mas-total" role="status" style="margin-top:24px">
+    <span class="mas-total-label">مجموع الأدعية والتسبيحات<span class="mas-total-sub">كل ضغطة تُحسب دعاء لروحه</span></span>
+    <span class="mas-total-num" id="total">0</span>
+  </div>
+  <section class="mas-group">
+    <p class="mas-group-label">استمع واقرأ</p>
+    <h2 class="mas-group-title">سورة الفاتحة على روحه</h2>
+    <div class="mas-audio-card">
+      <p class="mas-ayah mas-amiri">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾</p>
+      <audio class="mas-audio" controls preload="none" src="fatiha.mp3"></audio>
+      <p class="mas-caption">تلاوة سورة الفاتحة بصوت الشيخ مشاري راشد العفاسي</p>
+    </div>
+  </section>
+  <section class="mas-group">
+    <p class="mas-group-label">اضغط مع كل دعاء</p>
+    <h2 class="mas-group-title">أدعية لروحه</h2>
+    <div class="mas-cards" id="duas"></div>
+  </section>
+  <section class="mas-group">
+    <p class="mas-group-label">اضغط مع كل تسبيحة</p>
+    <h2 class="mas-group-title">التسبيح</h2>
+    <div class="mas-cards" id="tasbeeh"></div>
+  </section>
+  <div class="mas-note">عدادات هذه الصفحة تُحفَظ على جهاز كل شخص يدعو ويسبّح، ولا تنتقل بين الأجهزة. ثواب كل دعاء وتسبيحة يصل إلى روحه بإذن الله.</div>
+  <div class="mas-footer-band" style="margin-top:28px">
+    <p class="mas-footer-dua mas-amiri">اللهم اجعل هذه الصدقة الجارية في ميزان حسناته، وارفع بها درجته في علّيين</p>
+    <p class="mas-footer-by">أنشأ هذا الموقع ابنه عمر محبةً ودعاءً له</p>
+  </div>
+</main>
+<script>
+var ICONS={
+heart:'<path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3 .8 4 2.1C13 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/>',
+mosque:'<path d="M12 3.5c2.8 2.3 4.7 4.2 4.7 6.6V19H7.3v-8.9c0-2.4 1.9-4.3 4.7-6.6z"/><path d="M4 19.5h16"/><path d="M10.5 19v-3.2a1.5 1.5 0 0 1 3 0V19"/>',
+light:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/>',
+crescent:'<path d="M19.5 13.6A7.6 7.6 0 1 1 10.4 4.5a6.1 6.1 0 0 0 9.1 9.1z"/>',
+star:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/>',
+scale:'<path d="M12 4v16M8.5 20h7M12 5.5L5.5 7.5M12 5.5l6.5 2"/><path d="M5.5 7.5L3 13.5a2.9 2.9 0 0 0 5 0L5.5 7.5z"/><path d="M18.5 7.5L16 13.5a2.9 2.9 0 0 0 5 0L18.5 7.5z"/>'};
+var RESET='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+var DUAS=[
+['d1','اللهم اغفر له وارحمه، وعافه واعف عنه','heart'],
+['d2','اللهم أدخله الجنة بغير حساب ولا سابقة عذاب','mosque'],
+['d3','اللهم نوّر قبره ووسّع مدخله، واجعله روضة من رياض الجنة','light'],
+['d4','اللهم آنس وحشته، وارحم غربته وضعفه','crescent'],
+['d5','اللهم ارفع درجته في المهديين، واخلفه في عقبه في الغابرين','star'],
+['d6','اللهم اجعل دعاءنا وتسبيحنا في ميزان حسناته','scale']];
+var TAS=[['s1','سبحان الله'],['s2','الحمد لله'],['s3','لا إله إلا الله'],['s4','الله أكبر']];
+var KEY='mas-counts.v1', counts={};
+try{counts=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){counts={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(counts))}catch(e){}}
+var nums={};
+function fmt(n){return n.toLocaleString('en-US')}
+function refresh(){var t=0;for(var k in nums){var v=counts[k]||0;nums[k].textContent=fmt(v);t+=v}document.getElementById('total').textContent=fmt(t)}
+function card(root,key,text,icon,hint,aria){
+  var d=document.createElement('div');d.className='mas-dua-card';
+  var r=document.createElement('button');r.type='button';r.className='mas-reset';r.innerHTML=RESET;r.setAttribute('aria-label','تصفير عداد: '+text);
+  var armed=false,tm;
+  r.onclick=function(){if(armed){counts[key]=0;save();refresh();armed=false;r.innerHTML=RESET;r.removeAttribute('data-confirm')}else{armed=true;r.textContent='تأكيد؟';r.setAttribute('data-confirm','true');tm=setTimeout(function(){armed=false;r.innerHTML=RESET;r.removeAttribute('data-confirm')},2600)}};
+  d.appendChild(r);
+  if(icon){var i=document.createElement('div');i.className='mas-dua-icon';i.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[icon]+'</svg>';d.appendChild(i)}
+  var p=document.createElement('p');p.className=(icon?'mas-dua-text':'mas-dhikr-title')+' mas-amiri';p.textContent=text;d.appendChild(p);
+  var b=document.createElement('button');b.type='button';b.className='mas-circle';b.setAttribute('aria-label',text+' - '+aria);nums[key]=b;
+  b.onclick=function(){counts[key]=(counts[key]||0)+1;save();refresh()};
+  d.appendChild(b);
+  var h=document.createElement('p');h.className='mas-hint';h.textContent=hint;d.appendChild(h);
+  root.appendChild(d);
+}
+DUAS.forEach(function(x){card(document.getElementById('duas'),x[0],x[1],x[2],'اضغط الدائرة مع كل دعاء','اضغط للدعاء')});
+TAS.forEach(function(x){card(document.getElementById('tasbeeh'),x[0],x[1],null,'اضغط الدائرة مع كل تسبيحة','اضغط للتسبيح')});
+refresh();
+</script>
+</body>
+</html>
