@@ -29,4 +29,61 @@ if(duas&&duas.parentNode){
   var all=s.querySelectorAll('audio');
   all.forEach(function(p){p.addEventListener('play',function(){all.forEach(function(q){if(q!==p)q.pause()});document.querySelectorAll('audio').forEach(function(q){if(q!==p)q.pause()})})});
 }
+var SB='https://uztzzafwjechbxyteqbw.supabase.co',KEY2='sb_publishable_hvO1orxSg3WzMvurEGXmSg_wv7wHQ0j';
+function api(path,opt){opt=opt||{};opt.headers={'apikey':KEY2,'Authorization':'Bearer '+KEY2,'Content-Type':'application/json'};return fetch(SB+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.text().then(function(t){return t?JSON.parse(t):null})})}
+function fmt(n){return Number(n).toLocaleString('en-US')}
+if(total){
+  var g=el('div','mas-total');g.setAttribute('role','status');g.style.marginTop='14px';
+  var gl=el('span','mas-total-label','مجموع كل من دعا له');gl.appendChild(el('span','mas-total-sub','دعاء وتسبيح من الزوار جميعًا'));
+  var gn=el('span','mas-total-num','...');
+  g.appendChild(gl);g.appendChild(gn);
+  total.parentNode.insertBefore(g,total.nextSibling);
+  var server=null,pending=0,sending=0;
+  function show(){if(server!==null)gn.textContent=fmt(server+pending+sending)}
+  function pull(){api('/rest/v1/counter?select=total&id=eq.1').then(function(d){if(d&&d[0]){server=Number(d[0].total);show()}}).catch(function(){})}
+  function flush(keep){if(!pending||sending)return;var n=Math.min(pending,300);pending-=n;sending=n;
+    api('/rest/v1/rpc/add_count',{method:'POST',body:JSON.stringify({n:n}),keepalive:!!keep}).then(function(t){if(typeof t==='number')server=t;else if(server!==null)server+=n;sending=0;show()}).catch(function(){pending+=n;sending=0;show()})}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mas-circle');if(b){pending++;show()}},true);
+  setInterval(function(){flush(false)},5000);
+  setInterval(pull,30000);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)flush(true)});
+  window.addEventListener('pagehide',function(){flush(true)});
+  pull();
+}
+var tas=document.getElementById('tasbeeh');
+if(tas&&tas.parentNode&&tas.parentNode.parentNode){
+  var sec=el('section','mas-group');
+  sec.appendChild(el('p','mas-group-label','شارك بدعوة'));
+  sec.appendChild(el('h2','mas-group-title','اترك دعوة له'));
+  var card2=el('div','mas-audio-card');
+  var ta=document.createElement('textarea');ta.maxLength=200;ta.rows=3;ta.placeholder='اكتب دعاءك لروحه هنا...';ta.setAttribute('aria-label','دعاء');
+  ta.style.cssText='width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1px solid #cfd8d3;border-radius:12px;resize:vertical;direction:rtl';
+  var hp=document.createElement('input');hp.type='text';hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+  var cnt=el('p','mas-caption','200');cnt.style.textAlign='left';
+  var btn=el('button','', 'أرسل الدعوة');btn.type='button';
+  btn.style.cssText='display:block;margin:10px auto 0;background:#1f7a5c;color:#fff;border:0;font:inherit;font-size:17px;padding:12px 30px;border-radius:999px;cursor:pointer';
+  var msg=el('p','mas-caption','');msg.style.textAlign='center';
+  card2.appendChild(ta);card2.appendChild(hp);card2.appendChild(cnt);card2.appendChild(btn);card2.appendChild(msg);
+  sec.appendChild(card2);
+  var list=el('div');list.style.marginTop='16px';sec.appendChild(list);
+  tas.parentNode.parentNode.insertBefore(sec,tas.parentNode.nextSibling);
+  ta.addEventListener('input',function(){cnt.textContent=String(200-ta.value.length)});
+  function loadDuas(){api('/rest/v1/duas?select=id,body&order=id.desc&limit=30').then(function(d){
+    list.textContent='';
+    (d||[]).forEach(function(x){var c=el('div','mas-audio-card');c.style.marginTop='10px';var p=el('p','mas-ayah mas-amiri',x.body);p.style.fontSize='18px';c.appendChild(p);list.appendChild(c)});
+  }).catch(function(){})}
+  var LK='mas-dua-last';
+  btn.addEventListener('click',function(){
+    var v=ta.value.trim();
+    if(v.length<2){msg.textContent='اكتب دعاءً أولًا';return}
+    var last=Number(localStorage.getItem(LK)||0),wait=60000-(Date.now()-last);
+    if(wait>0){msg.textContent='انتظر قليلًا ثم أعد المحاولة';return}
+    btn.disabled=true;msg.textContent='جارٍ الإرسال...';
+    api('/rest/v1/rpc/add_dua',{method:'POST',body:JSON.stringify({body:v,hp:hp.value})}).then(function(){
+      try{localStorage.setItem(LK,String(Date.now()))}catch(e){}
+      ta.value='';cnt.textContent='200';msg.textContent='تقبّل الله دعاءك، وجزاك الله خيرًا';loadDuas();
+    }).catch(function(){msg.textContent='تعذر الإرسال. تأكد أن الدعاء بدون روابط أو ألفاظ غير لائقة، وحاول لاحقًا'}).then(function(){btn.disabled=false});
+  });
+  loadDuas();setInterval(loadDuas,60000);
+}
 })();
