@@ -15,15 +15,23 @@ if(total){
   var fb=el('a');fb.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE);fb.target='_blank';fb.rel='noopener';fb.setAttribute('aria-label','شارك على فيسبوك');fb.style.cssText=SQ;
   fb.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
   w.appendChild(fb);
+  var note=el('p','mas-copy-note','');note.style.cssText='display:none;width:100%;text-align:center;font-size:14px;color:#1f7a5c;margin:2px 0 0';
   var ig=el('a');ig.href='https://www.instagram.com/';ig.target='_blank';ig.rel='noopener';ig.setAttribute('aria-label','انسخ الرابط وشاركه على انستجرام');ig.style.cssText=SQ;
   ig.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.15" fill="#fff" stroke="none"/></svg>';
-  ig.addEventListener('click',function(){
+  ig.addEventListener('click',function(ev){
+    ev.preventDefault();
     try{
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SITE)}
       else{var t=document.createElement('textarea');t.value=SITE;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
     }catch(e){}
+    var win=window.open('instagram://app','_blank');
+    setTimeout(function(){try{if(win&&!win.closed&&win.location){win.location.href='https://www.instagram.com/'}}catch(e){}},1000);
+    note.textContent='تم نسخ رابط الموقع، الصقه في ستوري أو رسالة على انستجرام';
+    note.style.display='block';
+    setTimeout(function(){note.style.display='none'},6000);
   });
   w.appendChild(ig);
+  w.appendChild(note);
   total.parentNode.insertBefore(w,total.nextSibling);
 }
 var duas=document.getElementById('duas');
