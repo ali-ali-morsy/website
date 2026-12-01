@@ -58,7 +58,7 @@ if(tas&&tas.parentNode&&tas.parentNode.parentNode){
   var card2=el('div','mas-audio-card');
   var ta=document.createElement('textarea');ta.maxLength=200;ta.rows=3;ta.placeholder='اكتب دعاءك لروحه هنا...';ta.setAttribute('aria-label','دعاء');
   ta.style.cssText='width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1px solid #cfd8d3;border-radius:12px;resize:vertical;direction:rtl';
-  var hp=document.createElement('input');hp.type='text';hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
+  var hp=document.createElement('input');hp.type='text';hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;width:0;height:0;border:0;padding:0;opacity:0;pointer-events:none';
   var cnt=el('p','mas-caption','200');cnt.style.textAlign='left';
   var btn=el('button','', 'أرسل الدعوة');btn.type='button';
   btn.style.cssText='display:block;margin:10px auto 0;background:#1f7a5c;color:#fff;border:0;font:inherit;font-size:17px;padding:12px 30px;border-radius:999px;cursor:pointer';
