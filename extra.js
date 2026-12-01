@@ -68,7 +68,7 @@ if(tas&&tas.parentNode&&tas.parentNode.parentNode){
   var list=el('div');list.style.marginTop='16px';sec.appendChild(list);
   tas.parentNode.parentNode.insertBefore(sec,tas.parentNode.nextSibling);
   ta.addEventListener('input',function(){cnt.textContent=String(200-ta.value.length)});
-  function loadDuas(){api('/rest/v1/duas?select=id,body&order=id.desc&limit=30').then(function(d){
+  function loadDuas(){api('/rest/v1/duas?select=id,body&approved=eq.true&order=id.desc&limit=30').then(function(d){
     list.textContent='';
     (d||[]).forEach(function(x){var c=el('div','mas-audio-card');c.style.marginTop='10px';var p=el('p','mas-ayah mas-amiri',x.body);p.style.fontSize='18px';c.appendChild(p);list.appendChild(c)});
   }).catch(function(){})}
@@ -81,7 +81,7 @@ if(tas&&tas.parentNode&&tas.parentNode.parentNode){
     btn.disabled=true;msg.textContent='جارٍ الإرسال...';
     api('/rest/v1/rpc/add_dua',{method:'POST',body:JSON.stringify({body:v,hp:hp.value})}).then(function(){
       try{localStorage.setItem(LK,String(Date.now()))}catch(e){}
-      ta.value='';cnt.textContent='200';msg.textContent='تقبّل الله دعاءك، وجزاك الله خيرًا';loadDuas();
+      ta.value='';cnt.textContent='200';msg.textContent='تقبّل الله دعاءك. ستظهر دعوتك هنا بعد المراجعة';loadDuas();
     }).catch(function(){msg.textContent='تعذر الإرسال. تأكد أن الدعاء بدون روابط أو ألفاظ غير لائقة، وحاول لاحقًا'}).then(function(){btn.disabled=false});
   });
   loadDuas();setInterval(loadDuas,60000);
