@@ -95,7 +95,7 @@ function masGlowFire(b){b.classList.remove('mas-glow');void b.offsetWidth;b.clas
 document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.mas-circle');if(b)masGlowFire(b)},true);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mas-circle');if(b)masGlowFire(b)},true);
 (function(){
-var QPAGES=[{"name":"سورة إبراهيم","ayat":[[41,"رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ"]]},{"name":"سورة نوح","ayat":[[28,"رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَلَا تَزِدِ ٱلظَّـٰلِمِينَ إِلَّا تَبَارًۢا"]]}];
+var QPAGES=[{"name":"سورة إبراهيم","ayat":[[41,"رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ"]]}];
 function aynum(n){var d='٠١٢٣٤٥٦٧٨٩',s='';String(n).split('').forEach(function(c){s+=d[+c]});return s}
 var groups=[].slice.call(document.querySelectorAll('section.mas-group'));
 var anchor=null;
@@ -132,7 +132,7 @@ var nav=el('div');nav.className='masq-nav';
 var prev=el('button');prev.type='button';prev.className='masq-btn';prev.setAttribute('aria-label','الصفحة السابقة');prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
 var dots=el('div');dots.className='masq-dots';
 var next=el('button');next.type='button';next.className='masq-btn';next.setAttribute('aria-label','الصفحة التالية');next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
-nav.appendChild(prev);nav.appendChild(dots);nav.appendChild(next);
+nav.appendChild(prev);nav.appendChild(dots);nav.appendChild(next);if(QPAGES.length<2)nav.style.display='none';
 wrap.appendChild(nav);
 sec.appendChild(wrap);
 anchor.parentNode.insertBefore(sec,anchor.nextSibling);
